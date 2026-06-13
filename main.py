@@ -257,12 +257,25 @@ TEST_PASSWORD = "12345678"
 SLOW_MOTION = 1.0  # Waits 1 second after every action
 
 class AdminPanelAutomation:
+    # def __init__(self):
+    #     print("\n🚀 [START] Initializing Enterprise Admin Panel Automation (Visual Mode)...")
+    #     options = webdriver.ChromeOptions()
+    #     self.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+    #     self.wait = WebDriverWait(self.driver, 10)
+    #     self.driver.maximize_window()
+
     def __init__(self):
-        print("\n🚀 [START] Initializing Enterprise Admin Panel Automation (Visual Mode)...")
+        print("\n🚀 [START] Initializing Enterprise Admin Panel Automation (Headless Mode)...")
         options = webdriver.ChromeOptions()
+        
+        # ⚠️ GITHUB ACTIONS PAR CHALANE KE LIYE YEH LINES LAZMI HAIN ⚠️
+        options.add_argument("--headless=new") # Chrome ko background me chalane ke liye
+        options.add_argument("--no-sandbox") # Linux server security bypass
+        options.add_argument("--disable-dev-shm-usage") # Memory error se bachne ke liye
+        options.add_argument("--window-size=1920,1080") # Screen size fix
+        
         self.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
         self.wait = WebDriverWait(self.driver, 10)
-        self.driver.maximize_window()
 
     # ==========================================
     # 🛠️ HELPER METHODS
